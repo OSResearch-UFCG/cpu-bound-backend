@@ -30,7 +30,11 @@ def count_primes(limit):
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         query = parse_qs(urlparse(self.path).query)
-        n = int(query.get("n", [DEFAULT_N])[0])
+        try:
+            n = int(query.get("n", [DEFAULT_N])[0])
+        except ValueError:
+            self.send_error(400, "n precisa ser um inteiro")
+            return
 
         primes = count_primes(n)
 
